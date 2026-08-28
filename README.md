@@ -1,6 +1,6 @@
 # LAURA — Full-Stack E-Commerce Website
 
-A complete, production-ready women's fashion e-commerce site built with vanilla **HTML/CSS/JavaScript**, traditional **server-rendered PHP**, and **MySQL**. Inspired by Shein's fast-fashion UX, styled in a bold pink/black palette. Built to run on free PHP hosting (InfinityFree, 000webhost, InfinityFree, or any standard Apache+PHP+MySQL host).
+A complete, production-ready women's fashion e-commerce site built with vanilla **HTML/CSS/JavaScript**, traditional **server-rendered PHP**, and **MySQL**. Inspired by Shein's fast-fashion UX, styled in a bold pink/black palette. Built to run on free PHP hosting 
 
 ---
 
@@ -63,7 +63,7 @@ A complete, production-ready women's fashion e-commerce site built with vanilla 
 
 ---
 
-## 4. Deploying to Free PHP Hosting (InfinityFree / 000webhost)
+## 4. Deploying to Free PHP Hosting 
 
 1. **Create your hosting account** and a MySQL database from the control panel. Note the **DB host** (often something like `sql200.infinityfree.com`, NOT `localhost`), database name, username, and password.
 2. **Import the database**: open phpMyAdmin from your control panel → Import → choose `database.sql`.
@@ -86,7 +86,7 @@ All 22 sample products currently use generated SVG placeholder graphics in `asse
 
 ---
 
-## 6. Key Design Decisions (for your portfolio write-up)
+## 6. Key Design Decisions 
 
 - **PHP sessions, not JWT** — per spec, auth state lives server-side in `$_SESSION`, with a signed selector/validator "remember me" cookie pattern (not a raw token) to resist theft via database leaks.
 - **PDO + prepared statements everywhere** — no raw string concatenation of user input into SQL, anywhere in the codebase.
