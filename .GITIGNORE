@@ -1,0 +1,27 @@
+# =====================================================================
+# .gitignore — LAURA E-COMMERCE
+# Keeps real database credentials and locally-added product photos
+# out of your public GitHub repo.
+# =====================================================================
+
+# Real DB credentials — never commit this. Copy config/database.example.php
+# to config/database.php locally/on your host and fill in real values there.
+config/database.php
+
+# Product photos you upload through the admin panel (or drop in manually).
+# The placeholder SVGs that ship with the project ARE tracked; anything
+# YOU add on top of them is treated as local/environment-specific content
+# so your repo doesn't balloon with binary image files.
+assets/images/products/*
+!assets/images/products/placeholder-*.svg
+assets/images/banners/*
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs, if you ever redirect PHP error logs into the project folder
+*.log

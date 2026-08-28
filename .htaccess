@@ -1,0 +1,49 @@
+# =====================================================================
+# .htaccess — LAURA E-COMMERCE
+# Works on Apache-based hosting (InfinityFree, 000webhost, etc.)
+# =====================================================================
+
+# Prevent directory listing
+Options -Indexes
+
+# Enable URL rewriting
+RewriteEngine On
+
+# ---- Clean URLs (optional): /product/floral-wrap-dress -> product.php?slug=floral-wrap-dress
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^product/([a-zA-Z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^shop/([a-zA-Z0-9-]+)/?$ shop.php?category_slug=$1 [L,QSA]
+
+# ---- Protect sensitive files/folders from direct access ----
+<FilesMatch "\.(sql|log|env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteRule ^config/ - [F,L]
+</IfModule>
+
+# ---- Custom error pages ----
+ErrorDocument 404 /404.php
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- Default charset ----
+AddDefaultCharset UTF-8
+
+# ---- PHP settings (some free hosts allow overriding here) ----
+<IfModule mod_php7.c>
+  php_flag display_errors Off
+  php_value upload_max_filesize 5M
+  php_value post_max_size 6M
+</IfModule>
