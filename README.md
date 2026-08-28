@@ -77,24 +77,8 @@ A complete, production-ready women's fashion e-commerce site built with vanilla 
 
 ---
 
-## 5. Demo Accounts
 
-| Role     | Email             | Password      |
-|----------|-------------------|---------------|
-| Customer | demo@laura.com    | password123   |
-| Admin    | admin@laura.com   | password123   |
-
-Admin panel is at `/admin/login.php` (separate from the customer `/login.php`).
-
-**⚠️ Change these passwords (or delete the demo accounts) before sharing your deployed link publicly.** To generate a new password hash, run this PHP snippet anywhere on your server temporarily:
-```php
-<?php echo password_hash('YourNewPassword123', PASSWORD_DEFAULT);
-```
-Then update the `password_hash` column for that user directly in phpMyAdmin.
-
----
-
-## 6. Replacing Placeholder Images
+## 5. Replacing Placeholder Images
 
 All 22 sample products currently use generated SVG placeholder graphics in `assets/images/products/`. To use real photos:
 - Go to **Admin → Products → Edit** on any product and upload new images (JPG/PNG/WEBP/SVG, 5MB max each) — they'll be appended automatically.
@@ -102,7 +86,7 @@ All 22 sample products currently use generated SVG placeholder graphics in `asse
 
 ---
 
-## 7. Key Design Decisions (for your portfolio write-up)
+## 6. Key Design Decisions (for your portfolio write-up)
 
 - **PHP sessions, not JWT** — per spec, auth state lives server-side in `$_SESSION`, with a signed selector/validator "remember me" cookie pattern (not a raw token) to resist theft via database leaks.
 - **PDO + prepared statements everywhere** — no raw string concatenation of user input into SQL, anywhere in the codebase.
@@ -112,7 +96,7 @@ All 22 sample products currently use generated SVG placeholder graphics in `asse
 
 ---
 
-## 8. Known Limitations (intentional, given "no payment integration" scope)
+## 7. Known Limitations (intentional, given "no payment integration" scope)
 
 - Checkout does not process real payments — orders are stored as `pending` for admin review, matching the "order summary only" requirement.
 - Email sending depends on the host's `mail()` support (see note above).
